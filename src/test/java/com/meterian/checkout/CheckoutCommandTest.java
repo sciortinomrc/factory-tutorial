@@ -12,14 +12,23 @@ class CheckoutCommandTest {
 
     @Test
     void showsTheTotalAndThePayment() {
-        assertEquals("Total: 18.00" + System.lineSeparator() + "Payment: accepted",
+        assertEquals("Items: 2" + System.lineSeparator() + "Total: 18.00" + System.lineSeparator()
+                + "Payment: accepted",
                 checkoutCommand.describeCheckout(List.of("book:10.00:2", "--discount=10")));
     }
 
     @Test
     void showsARefusedPayment() {
-        assertEquals("Total: 2000.00" + System.lineSeparator() + "Payment: refused",
+        assertEquals("Items: 1" + System.lineSeparator() + "Total: 2000.00" + System.lineSeparator()
+                + "Payment: refused",
                 checkoutCommand.describeCheckout(List.of("laptop:2000.00:1")));
+    }
+
+    @Test
+    void showsTheSumOfTheQuantitiesOnTheFirstLine() {
+        String firstLine = checkoutCommand.describeCheckout(List.of("book:10.00:2", "pen:1.50:3"))
+                .split(System.lineSeparator())[0];
+        assertEquals("Items: 5", firstLine);
     }
 
     @Test

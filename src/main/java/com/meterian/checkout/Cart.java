@@ -12,4 +12,8 @@ public record Cart(List<CartLine> lines) {
     public BigDecimal calculateSubtotal() {
         return lines.stream().map(CartLine::calculatePrice).reduce(BigDecimal.ZERO, BigDecimal::add);
     }
+
+    public long countItems() {
+        return lines.stream().mapToLong(CartLine::quantity).sum();
+    }
 }
