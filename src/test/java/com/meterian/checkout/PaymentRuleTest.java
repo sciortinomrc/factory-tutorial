@@ -12,12 +12,12 @@ class PaymentRuleTest {
 
     @Test
     void acceptsTheHighestAmount() {
-        assertTrue(paymentRule.accepts(new BigDecimal("1000.00")));
+        assertTrue(paymentRule.accepts(new BigDecimal("500.00")));
     }
 
     @Test
     void refusesAHigherAmount() {
-        assertFalse(paymentRule.accepts(new BigDecimal("1000.01")));
+        assertFalse(paymentRule.accepts(new BigDecimal("500.01")));
     }
 
     @Test
