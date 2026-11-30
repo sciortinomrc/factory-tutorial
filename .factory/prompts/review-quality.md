@@ -13,3 +13,4 @@ Write only the file .factory-work/review-quality.json with this shape:
 - Reject on a real problem. Give one finding for each problem.
 - Write no other file. Do not change the code.
 - Do not commit, do not push, and do not merge. Run no command that changes the repository or that uses the network.
+- Reject a test whose name does not tell the expected behavior.
