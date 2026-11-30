@@ -32,4 +32,41 @@ class PriceCalculatorTest {
 
         assertEquals(new BigDecimal("17.95"), priceCalculator.calculateTotal(cart, new Discount(10)));
     }
+
+    @Test
+    void subtractsOneForTenItems() {
+        Cart cart = new Cart(List.of(new CartLine("pen", new BigDecimal("2.00"), 10)));
+
+        assertEquals(new BigDecimal("19.00"), priceCalculator.calculateTotal(cart, Discount.NONE));
+    }
+
+    @Test
+    void doesNotSubtractOneForNineItems() {
+        Cart cart = new Cart(List.of(new CartLine("pen", new BigDecimal("2.00"), 9)));
+
+        assertEquals(new BigDecimal("18.00"), priceCalculator.calculateTotal(cart, Discount.NONE));
+    }
+
+    @Test
+    void countsTheQuantityOfEachLineForTheDiscountForManyItems() {
+        Cart cart = new Cart(List.of(
+                new CartLine("pen", new BigDecimal("2.00"), 6),
+                new CartLine("book", new BigDecimal("10.00"), 4)));
+
+        assertEquals(new BigDecimal("51.00"), priceCalculator.calculateTotal(cart, Discount.NONE));
+    }
+
+    @Test
+    void subtractsOneForManyItemsAfterTheDiscountInPercent() {
+        Cart cart = new Cart(List.of(new CartLine("pen", new BigDecimal("2.00"), 10)));
+
+        assertEquals(new BigDecimal("17.00"), priceCalculator.calculateTotal(cart, new Discount(10)));
+    }
+
+    @Test
+    void doesNotMakeTheTotalLessThanZeroForManyItems() {
+        Cart cart = new Cart(List.of(new CartLine("sticker", new BigDecimal("0.05"), 10)));
+
+        assertEquals(new BigDecimal("0.00"), priceCalculator.calculateTotal(cart, Discount.NONE));
+    }
 }
