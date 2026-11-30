@@ -25,9 +25,12 @@ public final class CheckoutCommand {
     }
 
     String describeCheckout(List<String> arguments) {
-        BigDecimal total = priceCalculator.calculateTotal(readCart(arguments), readDiscount(arguments));
+        Cart cart = readCart(arguments);
+        BigDecimal total = priceCalculator.calculateTotal(cart, readDiscount(arguments));
         String payment = paymentRule.accepts(total) ? "accepted" : "refused";
-        return "Total: " + total + System.lineSeparator() + "Payment: " + payment;
+        return "Items: " + cart.countItems() + System.lineSeparator()
+                + "Total: " + total + System.lineSeparator()
+                + "Payment: " + payment;
     }
 
     private static Cart readCart(List<String> arguments) {
